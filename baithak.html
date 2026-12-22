@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>baithak, chai and coffee house</title>
+<meta name="claude:search" content="A one-page website for a Karachi chai and coffee house called baithak, with a filterable menu, shop, gallery, journal and table request form. Warm editorial layout with large serif type and photo placeholders.">
+<link href="https://fonts.googleapis.com/css2?family=Modak&family=Unica+One&display=swap" rel="stylesheet">
+<style>
+:root{--br:#8b6e59;--dk:#362617;--y:#ffffa8;--cr:#fff8e7;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--br);color:var(--cr);font:20px/1.3 'Unica One',sans-serif;overflow-x:clip}
+h1,.logo{font-family:'Modak',cursive;font-weight:400;color:var(--y);line-height:1}
+h2,h3{font-weight:400;line-height:1;text-transform:lowercase}h2{font-size:clamp(3rem,8vw,7rem);margin-bottom:32px}h3{font-size:2rem;margin-bottom:6px}
+a{color:inherit}section{margin:6px;padding:80px 4vw;border-radius:22px;background:var(--dk)}
+header{position:fixed;z-index:9;top:env(safe-area-inset-top,0);left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 30px;pointer-events:none}header>*{pointer-events:auto}
+.logo{font-size:2.6rem;text-decoration:none}
+button,input,select{font:inherit;color:inherit;background:none;border:1.5px solid currentColor;border-radius:12px;padding:10px 18px}button{cursor:pointer}button:hover,button[aria-pressed=true]{background:var(--y);color:var(--dk)}
+#burger{width:44px;height:44px;padding:0;border:0;background:var(--y);font-size:0;position:relative;z-index:2;transition:rotate .3s}#burger::after{content:"";position:absolute;inset:18px;border-radius:9px;background:var(--dk)}#burger:hover{rotate:90deg}
+nav{display:flex;gap:24px;flex-wrap:wrap}header nav{position:fixed;inset:8px;border-radius:22px;background:var(--y);color:var(--dk);flex-direction:column;justify-content:center;align-items:center;font-size:clamp(2.5rem,8vh,5rem);clip-path:circle(0 at 95% 5%);visibility:hidden;transition:.7s}header nav.open{clip-path:circle(150% at 95% 5%);visibility:visible}nav a{text-decoration:none}
+.slot{background:var(--br) center/cover;display:flex;align-items:end;padding:14px;aspect-ratio:4/5;border-radius:16px;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.hero{position:relative;height:calc(100svh - 12px);min-height:560px;padding:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.hero>.slot{position:absolute;inset:0;aspect-ratio:auto;background-position:center 30%}.hero::after{content:"";position:absolute;inset:0;background:#0004}
+.hero h1,.hero p,.info,.cue{position:relative;z-index:1}.hero h1{font-size:clamp(6rem,23vw,21rem)}.hero p{font-size:clamp(1.6rem,3.3vw,3rem);line-height:1;max-width:24ch;text-transform:lowercase}
+.info{position:absolute;left:4vw;bottom:36px;text-align:left}.cue{position:absolute;right:4vw;bottom:36px}.cue::before{content:"";display:block;margin:auto;width:2px;height:36px;background:var(--cr);animation:cue 1.6s infinite}@keyframes cue{from{transform:scaleY(0);transform-origin:top}to{transform:none;transform-origin:top}}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0;background:none;height:100svh;min-height:600px}.duo>div:first-child{display:grid;grid-template-rows:1fr 1fr;gap:6px}.duo>.slot{aspect-ratio:auto}
+.pan{background:var(--dk);border-radius:18px;padding:24px;display:flex;align-items:end;font-size:clamp(1.6rem,3.2vw,3rem);line-height:1;text-transform:lowercase}.pan.yl{background:var(--y);color:var(--dk)}.pan span{color:var(--br);transition:color .3s}.pan span.on{color:var(--cr)}
+.run{overflow:hidden;white-space:nowrap;background:var(--y);color:var(--dk);padding:14px 0;font-size:2.2rem}.run span{display:inline-block;animation:run 35s linear infinite}@keyframes run{to{transform:translateX(-50%)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.card{background:var(--br);padding:12px;border-radius:20px;overflow:hidden}.card .slot{margin-bottom:12px}.card:hover .slot,.gal .slot:hover{transform:scale(1.05)}
+.top{background:var(--br)}.top h2{color:var(--dk);font-size:21vw;text-align:center;white-space:nowrap}
+.rail .card{position:sticky;top:90px;max-width:1220px;margin:0 auto 10vh;background:var(--y);color:var(--dk);padding:20px;text-align:center}.rail .card:nth-child(2){top:104px}.rail .card:nth-child(3){top:118px}.rail .card:nth-child(4){top:132px}.rail .card:nth-child(5){top:146px}.rail .slot{aspect-ratio:auto;height:52svh}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px}.row{display:flex;justify-content:space-between;border-bottom:1.5px solid;padding:12px 0;font-size:1.5rem}
+#menu,#book{background:var(--y);color:var(--dk)}#shop,#journal{background:var(--br)}#shop .card,#journal .card{background:var(--dk)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}.gal .slot{aspect-ratio:auto;min-height:260px}.gal .slot:first-child{grid-row:span 2}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px}form input,form select{width:100%}form button,#msg{grid-column:1/-1}
+dialog{background:var(--y);color:var(--dk);border:0;border-radius:22px;padding:32px;max-width:min(560px,92vw)}dialog::backdrop{background:#000a}dialog p{margin:16px 0}
+footer{padding:64px 4vw;background:var(--dk)}footer .logo{font-size:24vw;text-align:center}
+.dot{position:fixed;left:0;top:0;width:20px;height:20px;margin:-10px;border-radius:20px;background:var(--y);opacity:.7;pointer-events:none;z-index:20;transition:translate .15s ease-out}
+.in{opacity:0;translate:0 50px}.show{opacity:1;translate:0;transition:opacity .9s,translate .9s cubic-bezier(.2,.7,.2,1),transform .8s}
+@media(max-width:760px){.duo,.split,form{grid-template-columns:1fr}.duo{height:auto}.pan{min-height:300px}.duo>.slot{height:80svh}.gal{grid-template-columns:1fr 1fr}.gal .slot:first-child{grid-column:span 2}.info{bottom:20px}.cue{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.in{opacity:1;translate:0}}
+</style></head><body>
+<header><a class="logo" href="#top">baithak</a><button id="burger" aria-expanded="false">Menu</button>
+<nav><a href="#menu">Menu</a><a href="#shop">Shop</a><a href="#inside">Our café</a><a href="#journal">Journal</a><a href="#book">Book a table</a></nav></header>
+<main id="top">
+<section class="hero"><div class="slot" data-p="hero">Photo: chai close-up</div><h1>baithak</h1><p>Come for one chai, gupshup a little, order a paratha and somehow stay till the city cools down.</p><div class="info">Karachi <b id="clock"></b><br>Opening hours 8am to 11pm</div><div class="cue">scroll</div></section>
+<section class="duo"><div><div class="pan"><p class="lit">Strong chai when you need it, hot parathas when you’re hungry, something meetha because why not.</p></div><div class="pan yl"><p>Slow-simmered doodh patti, small-batch roasting and masala we grind ourselves.</p></div></div><div class="slot" data-p="duo">Photo: bakery bite</div></section>
+<div class="run" aria-hidden="true"><span id="run"></span></div>
+<section><h2>What’s on this week</h2><div class="grid" id="news"></div></section>
+<section class="top"><h2>top orders</h2><div class="rail" id="feat"></div></section>
+<section id="menu"><h2>The short menu</h2><div class="list" id="short"></div></section>
+<section id="shop"><h2>Take baithak home</h2><div class="grid" id="merch"></div></section>
+<section><h2>Everything from the counter</h2><div class="tabs" id="tabs"></div><div class="grid" id="full"></div></section>
+<section id="inside"><h2>Inside the room</h2><div class="gal" id="gal"></div></section>
+<section class="split"><div class="slot" data-p="beans">Photo: roasted coffee beans</div><div><h2>Roasted here in Karachi</h2><p>Our beans come from Sidama, Ethiopia, and we roast them in small batches. Expect cocoa, dried apricot and a clean finish. For chai we use a strong black leaf that stands up to long simmering.</p></div></section>
+<section><h2>From our table</h2><div class="grid" id="social"></div></section>
+<section><h2>Notes left at the till</h2><div class="grid" id="rev"></div></section>
+<section><h2>Who’s behind the counter</h2><div class="grid" id="team"></div></section>
+<section id="journal"><h2>The journal</h2><div class="grid" id="posts"></div></section>
+<section id="book" class="split"><div><h2>Save yourself a seat</h2><p>Khayaban-e-Nishat, DHA Phase 6, Karachi<br><a href="https://www.google.com/maps/search/?api=1&query=Khayaban-e-Nishat+Karachi" target="_blank" rel="noopener">Open the street in Maps</a><br>salam@baithak.example</p></div>
+<form id="f"><label>Name<input name="n" required></label><label>Email<input type="email" required></label><label>Phone<input type="tel" required pattern="[+0-9 ()\-]{7,}"></label><label>People<select><option>1<option selected>2<option>3<option>4<option>5<option>6</select></label><label>Date<input type="date" id="date" required></label><label>Time (8:00 to 22:00)<input type="time" name="t" min="08:00" max="22:00" required></label><button>Request table</button><p id="msg" role="status"></p></form></section>
+</main>
+<footer><nav><a href="#menu">Menu</a><a href="#shop">Shop</a><a href="#inside">Our café</a><a href="#journal">Journal</a><a href="#book">Book a table</a></nav><div class="logo">baithak</div><p>© 2026 baithak. A demonstration café. Photos from Pexels.</p></footer>
+<dialog id="d"><h3 id="dt"></h3><p id="db"></p><form method="dialog" style="display:block"><button>Close</button></form></dialog>
+<script>
+// Put image paths or data URIs here, keyed by the data-p name
+const PHOTOS={"hero": 2252283, "duo": 3775126, "beans": 2159095, "news0": 36003277, "news1": 5947062, "news2": 1581554, "feat0": 5947072, "feat1": 8329861, "feat3": 5946640, "feat4": 35041879, "shop0": 29845475, "shop1": 2159132, "shop3": 5946614, "gal0": 18995452, "gal1": 18089717, "gal2": 32935536, "gal3": 18559850, "gal4": 3249240, "soc0": 2159124, "soc1": 18559849, "soc2": 25636498, "soc3": 34673923, "team0": 2165933, "team1": 2166039, "team2": 2159116, "team3": 2159128, "post0": 20342117, "post1": 37715900, "post2": 5923458, "menu-Doodh patti": 5946616, "menu-Kashmiri chai": 8329861, "menu-Flat white": 2159108, "menu-Gur latte": 5947072, "menu-Anda paratha": 31150262, "menu-Chana puri": 11818239, "menu-Gajar halwa tart": 35041879, "menu-Rabri kheer": 5946635};
+const $=s=>document.querySelector(s),list=s=>s.split(';').map(x=>x.split('|'));
+const slot=(k,l,s='')=>`<div class="slot" data-p="${k}" style="${s}">Photo: ${l}</div>`;
+const card=(t,d,k,x='')=>`<article class="card in">${k?slot(k,t):''}<h3>${t}</h3><p>${d}</p>${x}</article>`;
+const open=(t,b)=>{$('#dt').textContent=t;$('#db').textContent=b;$('#d').showModal()};
+const info=(t,b)=>`<button data-t="${t}" data-b="${b}">Details</button>`;
+$('#run').textContent='Doodh patti ✳ Kashmiri chai ✳ Anda paratha ✳ Gur latte ✳ Gajar halwa ✳ '.repeat(8);
+$('#news').innerHTML=list('Mango season|Sindhri mango lassi and mango cream tarts, while the fruit lasts.;Asar chai|Any chai with a bun maska for Rs 450, weekdays 4 to 6.;Sunday paratha class|Learn to roll flaky lachha parathas. Sundays at 10, eight places.').map(([t,d],i)=>card(t,d,'news'+i)).join('');
+const F=list('Gur latte|Espresso and milk, sweetened with jaggery.|750;Kashmiri chai|Pink, creamy, topped with pistachio.|550;Bun maska|Soft bun, plenty of butter.|300;Khajoor cold brew|Slow steeped with Khairpur dates.|700;Gajar halwa tart|Warm halwa in a crisp shell.|650');
+$('#feat').innerHTML=F.map(([t,d,p],i)=>card(t,d,'feat'+i,`<p><b>Rs ${p}</b></p>${info(t,d+' Ask at the counter to order, Rs '+p+'.')}`)).join('');
+$('#short').innerHTML=[['Peene ko','Doodh patti|300;Karak elaichi chai|350;Kashmiri chai|550;Flat white|650;Mango lassi|500'],['Khane ko','Anda paratha|450;Bun maska|300;Chana puri|600;Chicken tikka sandwich|850;Aloo samosa, two|250']].map(([h,s])=>`<div class="in"><h3>${h}</h3>${list(s).map(([n,p])=>`<div class="row"><span>${n}</span><span>Rs ${p}</span></div>`).join('')}</div>`).join('');
+$('#merch').innerHTML=list('Multani cup|Blue pottery, painted by hand.|1800;House beans|250 g, roasted this week.|2200;Khaddar tote|Sturdy handwoven cotton.|1500;Chai masala|Our own spice blend, 100 g.|650').map(([t,d,p],i)=>card(t,d+' Rs '+p,'shop'+i,info(t,'Available at our counter for Rs '+p+'. Online checkout is not offered.'))).join('');
+const M=list('Doodh patti|Chai|300;Kashmiri chai|Chai|550;Flat white|Coffee|650;Gur latte|Coffee|750;Anda paratha|Nashta|450;Chana puri|Nashta|600;Gajar halwa tart|Meetha|650;Rabri kheer|Meetha|500');
+const draw=c=>{$('#full').innerHTML=M.filter(m=>c=='All'||m[1]==c).map(([t,c,p],i)=>card(t,c+', Rs '+p,'menu-'+t)).join('');paint();watch()};
+$('#tabs').innerHTML=['All','Chai','Coffee','Nashta','Meetha'].map((c,i)=>`<button aria-pressed="${!i}">${c}</button>`).join('');
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('#tabs').children].forEach(x=>x.setAttribute('aria-pressed',x==b));draw(b.textContent)};
+$('#gal').innerHTML=['courtyard seating','chai on the stove','jharoka window seats','fresh parathas','friends at iftar'].map((l,i)=>slot('gal'+i,l)).join('');
+$('#social').innerHTML=['pink chai pour','paratha layers','evening street','halwa plate'].map((l,i)=>slot('soc'+i,l)).join('');
+$('#rev').innerHTML=list('Hira|Ek chai ke liye aayi thi, poora chapter parh kar uthi.;Bilal|The anda paratha is worth crossing town for.;Sana|Quiet corners, kind staff and a proper karak chai.').map(([n,q])=>card('“'+q+'”',n)).join('');
+$('#team').innerHTML=list('Ayesha|Head of the kitchen, in by five.;Hamza|Looks after the espresso.;Mehwish|Blends the chai masala.;Danish|Remembers your order.').map(([t,d],i)=>card(t,d,'team'+i)).join('');
+const P=list('The patience behind doodh patti|No water, only milk and leaf, cooked slowly and stirred often until the colour turns deep.;Kashmiri chai at home|Simmer green tea with a pinch of baking soda, shock it with cold water, then add milk and watch it turn pink.;Mushaira nights|On the first Friday we push the tables together for poetry and chai. Bring a verse or just listen.');
+$('#posts').innerHTML=P.map(([t,b],i)=>card(t,'','post'+i,`<button data-t="${t}" data-b="${b}">Read article</button>`)).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)open(b.dataset.t,b.dataset.b)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}));
+function watch(){document.querySelectorAll('.in:not(.show)').forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)})}
+document.querySelectorAll('h1,h2,.big,.hero>.slot').forEach(e=>e.classList.add('in'));
+function paint(){document.querySelectorAll('[data-p]').forEach(e=>{const u=PHOTOS[e.dataset.p];if(u){const src=`https://images.pexels.com/photos/${u}/pexels-photo-${u}.jpeg?auto=compress&cs=tinysrgb&w=900`,im=new Image();im.onload=()=>{e.style.backgroundImage=`url("${src}")`;e.textContent=''};im.src=src}})}draw('All');
+const nav=$('header nav'),bg=$('#burger');bg.onclick=()=>bg.setAttribute('aria-expanded',nav.classList.toggle('open'));nav.onclick=()=>{nav.classList.remove('open');bg.setAttribute('aria-expanded',false)};
+const tick=()=>$('#clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',minute:'2-digit'});tick();setInterval(tick,30000);
+$('#date').min=new Date().toLocaleDateString('en-CA');
+$('#f').onsubmit=e=>{e.preventDefault();$('#msg').textContent='Thanks, '+e.target.n.value+'. This is a demo, so nothing was sent and no table is booked yet.';e.target.reset()};
+
+const lit=$('.lit');lit.innerHTML=lit.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+const glow=()=>{const s=[...lit.children],r=lit.getBoundingClientRect(),k=(innerHeight-r.top)/(innerHeight*.8);s.forEach((w,i)=>w.classList.toggle('on',i<k*s.length))};addEventListener('scroll',glow,{passive:true});glow();
+addEventListener('keydown',e=>{if(e.key=='Escape')nav.classList.remove('open')});
+if(matchMedia('(pointer:fine)').matches){const dot=document.body.appendChild(document.createElement('i'));dot.className='dot';addEventListener('pointermove',e=>dot.style.translate=e.clientX+'px '+e.clientY+'px')}
+</script></body></html>
